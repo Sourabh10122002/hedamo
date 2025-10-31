@@ -79,14 +79,14 @@ export default function RadialProgressChart({
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
             <motion.div
-              className="text-2xl font-bold text-gray-900 dark:text-white"
+              className="text-4xl font-bold text-gray-900 dark:text-white leading-none"
               initial={animated ? { opacity: 0, scale: 0.5 } : undefined}
               animate={animated ? { opacity: 1, scale: 1 } : undefined}
               transition={animated ? { delay: 0.5, duration: 0.5 } : undefined}
             >
               {Math.round(animatedScore)}
             </motion.div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide">Score</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wide mt-1">Score</div>
           </div>
         </div>
       )}

@@ -312,37 +312,77 @@ export default function ReportsPage() {
             )}
           </div>
 
-          {/* Chart Placeholders */}
+          {/* Chart Placeholders with Unsplash Images */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            {selectedReport === 'transparency' && ['Score Distribution', 'Category Breakdown', 'Monthly Trends'].map((chart, index) => (
-              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                <h4 className="font-medium text-gray-900 dark:text-white mb-3">{chart}</h4>
-                <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-8 h-8 text-gray-400 dark:text-gray-500" />
+            {selectedReport === 'transparency' && [
+              { name: 'Score Distribution', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Category Breakdown', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Monthly Trends', image: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&h=200&fit=crop&crop=center' }
+            ].map((chart, index) => (
+              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                <div className="relative">
+                  <img 
+                    src={chart.image} 
+                    alt={chart.name}
+                    className="w-full h-32 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black-600 bg-opacity-40 flex items-center justify-center">
+                    <h4 className="font-semibold text-white text-center px-2">{chart.name}</h4>
+                  </div>
                 </div>
               </div>
             ))}
-            {selectedReport === 'category' && ['Performance Comparison', 'Growth Trends', 'Market Share'].map((chart, index) => (
-              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                <h4 className="font-medium text-gray-900 dark:text-white mb-3">{chart}</h4>
-                <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-8 h-8 text-gray-400 dark:text-gray-500" />
+            {selectedReport === 'category' && [
+              { name: 'Performance Comparison', image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Growth Trends', image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Market Share', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop&crop=center' }
+            ].map((chart, index) => (
+              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                <div className="relative">
+                  <img 
+                    src={chart.image} 
+                    alt={chart.name}
+                    className="w-full h-32 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black-600 bg-opacity-40 flex items-center justify-center">
+                    <h4 className="font-semibold text-white text-center px-2">{chart.name}</h4>
+                  </div>
                 </div>
               </div>
             ))}
-            {selectedReport === 'trends' && ['Market Analysis', 'Competitive Landscape', 'Future Projections'].map((chart, index) => (
-              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                <h4 className="font-medium text-gray-900 dark:text-white mb-3">{chart}</h4>
-                <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-8 h-8 text-gray-400 dark:text-gray-500" />
+            {selectedReport === 'trends' && [
+              { name: 'Market Analysis', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Competitive Landscape', image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Future Projections', image: 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400&h=200&fit=crop&crop=center' }
+            ].map((chart, index) => (
+              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                <div className="relative">
+                  <img 
+                    src={chart.image} 
+                    alt={chart.name}
+                    className="w-full h-32 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black-600 bg-opacity-40 flex items-center justify-center">
+                    <h4 className="font-semibold text-white text-center px-2">{chart.name}</h4>
+                  </div>
                 </div>
               </div>
             ))}
-            {selectedReport === 'compliance' && ['Compliance Status', 'Certification Timeline', 'Risk Assessment'].map((chart, index) => (
-              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                <h4 className="font-medium text-gray-900 dark:text-white mb-3">{chart}</h4>
-                <div className="h-32 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-                  <BarChart3 className="w-8 h-8 text-gray-400 dark:text-gray-500" />
+            {selectedReport === 'compliance' && [
+              { name: 'Compliance Status', image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Certification Timeline', image: 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=400&h=200&fit=crop&crop=center' },
+              { name: 'Risk Assessment', image: 'https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=400&h=200&fit=crop&crop=center' }
+            ].map((chart, index) => (
+              <div key={index} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                <div className="relative">
+                  <img 
+                    src={chart.image} 
+                    alt={chart.name}
+                    className="w-full h-32 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black-600 bg-opacity-40 flex items-center justify-center">
+                    <h4 className="font-semibold text-white text-center px-2">{chart.name}</h4>
+                  </div>
                 </div>
               </div>
             ))}

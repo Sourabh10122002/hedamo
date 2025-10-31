@@ -90,21 +90,21 @@ export default function Home() {
         {/* Recent Products */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Score Overview */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-colors duration-300">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8 transition-colors duration-300">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6 text-center">
               Average Transparency Score
             </h2>
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center py-4">
               <RadialProgressChart 
                 score={stats?.averageScore || 0} 
-                size={160}
-                strokeWidth={12}
+                size={220}
+                strokeWidth={16}
               />
             </div>
-            <div className="mt-4 text-center">
+            <div className="mt-6 text-center">
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 Your products have an average transparency score of{' '}
-                <span className="font-semibold">{stats?.averageScore}/100</span>
+                <span className="font-semibold text-lg">{stats?.averageScore}/100</span>
               </p>
             </div>
           </div>
