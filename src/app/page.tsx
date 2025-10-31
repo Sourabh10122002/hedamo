@@ -1,65 +1,138 @@
-import Image from "next/image";
+'use client'
+
+import { useEffect, useState } from 'react'
+import { Package, TrendingUp, AlertTriangle, Clock } from 'lucide-react'
+import DashboardLayout from '@/components/layout/DashboardLayout'
+import StatsCard from '@/components/dashboard/StatsCard'
+import RadialProgressChart from '@/components/charts/RadialProgressChart'
+import { fetchDashboardStats, fetchProducts } from '@/data/mockData'
+import { DashboardStats, Product } from '@/types'
+import { getScoreColor, getScoreBgColor } from '@/lib/utils'
 
 export default function Home() {
+  const [stats, setStats] = useState<DashboardStats | null>(null)
+  const [recentProducts, setRecentProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [statsData, productsData] = await Promise.all([
+          fetchDashboardStats(),
+          fetchProducts()
+        ])
+        setStats(statsData)
+        setRecentProducts(productsData.slice(0, 5)) // Get 5 most recent products
+      } catch (error) {
+        console.error('Error loading dashboard data:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadData()
+  }, [])
+
+  if (loading) {
+    return (
+      <DashboardLayout>
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        </div>
+      </DashboardLayout>
+    )
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <DashboardLayout>
+      <div className="space-y-6">
+        {/* Header */}
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">
+            Welcome back! Here's an overview of your product transparency metrics.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        {/* Stats Cards */}
+        {stats && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <StatsCard
+              title="Total Products"
+              value={stats.totalProducts}
+              icon={Package}
+              color="blue"
+              change={{ value: 12, type: 'increase' }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <StatsCard
+              title="Average Score"
+              value={`${stats.averageScore}/100`}
+              icon={TrendingUp}
+              color="green"
+              change={{ value: 8, type: 'increase' }}
+            />
+            <StatsCard
+              title="Flagged Products"
+              value={stats.flaggedProducts}
+              icon={AlertTriangle}
+              color="red"
+              change={{ value: 3, type: 'decrease' }}
+            />
+            <StatsCard
+              title="Pending Reviews"
+              value={stats.pendingReviews}
+              icon={Clock}
+              color="yellow"
+            />
+          </div>
+        )}
+
+        {/* Recent Products */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Score Overview */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-colors duration-300">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Average Transparency Score
+            </h2>
+            <div className="flex items-center justify-center">
+              <RadialProgressChart 
+                score={stats?.averageScore || 0} 
+                size={160}
+                strokeWidth={12}
+              />
+            </div>
+            <div className="mt-4 text-center">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Your products have an average transparency score of{' '}
+                <span className="font-semibold">{stats?.averageScore}/100</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Recent Products List */}
+          <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 transition-colors duration-300">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Recent Products
+            </h2>
+            <div className="space-y-3">
+              {recentProducts.map((product) => (
+                <div key={product.id} className="flex items-center justify-between p-3 rounded-lg border border-gray-100 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                  <div className="flex-1">
+                    <h3 className="font-medium text-gray-900 dark:text-white">{product.name}</h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{product.category}</p>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getScoreBgColor(product.score)} ${getScoreColor(product.score)}`}>
+                      {product.score}/100
+                    </span>
+                    <div className="w-2 h-2 rounded-full bg-green-400 dark:bg-green-500"></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
-  );
+      </div>
+    </DashboardLayout>
+  )
 }
